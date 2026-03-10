@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Profile Biodata</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      background-image: url('medan.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      overflow-x: hidden;
+    }
+
+    .overlay {
+      min-height: 100vh;
+      background: rgba(0, 0, 0, 0.45);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 30px 15px;
+      position: relative;
+    }
+
+    .profile-card {
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 20px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+      color: white;
+      padding: 30px;
+      max-width: 850px;
+      width: 100%;
+      position: relative;
+      z-index: 2;
+    }
+
+    .profile-title {
+      text-align: center;
+      font-weight: bold;
+      margin-bottom: 25px;
+    }
+
+    .profile-photo {
+      width: 170px;
+      height: 170px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid rgba(255, 255, 255, 0.8);
+      display: block;
+      margin: 0 auto 20px auto;
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .biodata-box {
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 15px;
+      padding: 20px;
+    }
+
+    .biodata-row {
+      display: grid;
+      grid-template-columns: 200px 20px 1fr;
+      column-gap: 8px;
+      margin-bottom: 12px;
+      color: white;
+      font-size: 16px;
+      align-items: start;
+    }
+
+    .biodata-label {
+      font-weight: bold;
+    }
+
+    .biodata-separator {
+      text-align: center;
+    }
+
+    .biodata-text {
+      line-height: 1.7;
+      text-align: left;
+      word-break: break-word;
+    }
+
+    .button-area {
+      text-align: center;
+      margin-top: 25px;
+    }
+
+    .btn-custom {
+      min-width: 140px;
+      margin: 6px;
+      border-radius: 30px;
+      font-weight: bold;
+      padding: 10px 18px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      transition: 0.3s ease;
+    }
+
+    .btn-custom:hover {
+      transform: translateY(-3px);
+    }
+
+    /* Animasi 3 beruang */
+    .bear-area {
+      position: fixed;
+      bottom: 10px;
+      left: 0;
+      width: 100%;
+      height: 100px;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .bear {
+      position: absolute;
+      bottom: 0;
+      font-size: 55px;
+      animation-name: bearRun;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+
+    .bear1 {
+      animation-duration: 14s;
+      animation-delay: 0s;
+    }
+
+    .bear2 {
+      animation-duration: 11s;
+      animation-delay: 1s;
+    }
+
+    .bear3 {
+      animation-duration: 8s;
+      animation-delay: 2s;
+    }
+
+    @keyframes bearRun {
+      0% {
+        left: -10%;
+        transform: translateY(0);
+      }
+      20% {
+        transform: translateY(-6px);
+      }
+      40% {
+        transform: translateY(0);
+      }
+      60% {
+        transform: translateY(-6px);
+      }
+      80% {
+        transform: translateY(0);
+      }
+      100% {
+        left: 110%;
+        transform: translateY(-4px);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .biodata-row {
+        grid-template-columns: 140px 15px 1fr;
+        font-size: 14px;
+      }
+
+      .profile-card {
+        padding: 20px;
+      }
+
+      .profile-photo {
+        width: 140px;
+        height: 140px;
+      }
+
+      .bear {
+        font-size: 40px;
+      }
+
+      .bear-area {
+        height: 70px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="overlay">
+    <div class="container">
+      <div class="profile-card mx-auto">
+        <h1 class="profile-title">Biodata</h1>
+
+        <img src="pp.jpeg" alt="Foto Profil" class="profile-photo">
+
+        <div class="row g-4 align-items-center">
+          <div class="col-md-12">
+            <div class="biodata-box">
+
+              <div class="biodata-row">
+                <div class="biodata-label">Nama Lengkap</div>
+                <div class="biodata-separator">:</div>
+                <div class="biodata-text">ZEFANYA BRANA TERTIUS TARIGAN</div>
+              </div>
+
+              <div class="biodata-row">
+                <div class="biodata-label">Nama Panggilan</div>
+                <div class="biodata-separator">:</div>
+                <div class="biodata-text">jep/pan</div>
+              </div>
+
+              <div class="biodata-row">
+                <div class="biodata-label">Tempat, Tanggal Lahir</div>
+                <div class="biodata-separator">:</div>
+                <div class="biodata-text">Medan, 06-Februari-2005</div>
+              </div>
+
+              <div class="biodata-row">
+                <div class="biodata-label">Jenis Kelamin</div>
+                <div class="biodata-separator">:</div>
+                <div class="biodata-text">Laki-laki</div>
+              </div>
+
+              <div class="biodata-row">
+                <div class="biodata-label">Alamat</div>
+                <div class="biodata-separator">:</div>
+                <div class="biodata-text">Jalan Bakti Gg. Keluarga No.17, Kec. Pancur Batu, Kab. Deli Serdang</div>
+              </div>
+
+              <div class="biodata-row">
+                <div class="biodata-label">Agama</div>
+                <div class="biodata-separator">:</div>
+                <div class="biodata-text">Kristen Protestan</div>
+              </div>
+
+              <div class="biodata-row">
+                <div class="biodata-label">Status</div>
+                <div class="biodata-separator">:</div>
+                <div class="biodata-text">Masih jomblo / single -_-</div>
+              </div>
+
+              <div class="biodata-row">
+                <div class="biodata-label">Kewarganegaraan</div>
+                <div class="biodata-separator">:</div>
+                <div class="biodata-text">Indonesia / WNI seumur hidup</div>
+              </div>
+
+              <div class="biodata-row">
+                <div class="biodata-label">No. HP</div>
+                <div class="biodata-separator">:</div>
+                <div class="biodata-text">081273470810</div>
+              </div>
+
+              <div class="biodata-row">
+                <div class="biodata-label">Email</div>
+                <div class="biodata-separator">:</div>
+                <div class="biodata-text">zefanyabrana@gmail.com</div>
+              </div>
+
+              <div class="biodata-row">
+                <div class="biodata-label">Pendidikan terakhir</div>
+                <div class="biodata-separator">:</div>
+                <div class="biodata-text">SMK</div>
+              </div>
+
+              <div class="biodata-row">
+                <div class="biodata-label">Sekolah / Kampus</div>
+                <div class="biodata-separator">:</div>
+                <div class="biodata-text">Telkom University Purwokerto</div>
+              </div>
+
+              <div class="biodata-row">
+                <div class="biodata-label">Jurusan</div>
+                <div class="biodata-separator">:</div>
+                <div class="biodata-text">Teknik Informatika</div>
+              </div>
+
+              <div class="biodata-row">
+                <div class="biodata-label">Hobi</div>
+                <div class="biodata-separator">:</div>
+                <div class="biodata-text">Berenang, gym, jogging sambil lihat pemandangan Purwokerto dan nonton film.</div>
+              </div>
+
+              <div class="biodata-row">
+                <div class="biodata-label">Cita-cita</div>
+                <div class="biodata-separator">:</div>
+                <div class="biodata-text">Cita-cita ga banyak, pengen sukses aja apapun kerjaan yang penting bisa buat orang tua bangga (DPR)</div>
+              </div>
+
+              <div class="biodata-row">
+                <div class="biodata-label">Motto Hidup</div>
+                <div class="biodata-separator">:</div>
+                <div class="biodata-text">Berdiam saja ga akan bisa merubah nasibmu, lakukan hal sekecil apapun yang positif untuk menjadi lebih baik.</div>
+              </div>
+
+              <div class="biodata-row">
+                <div class="biodata-label">Tentang Saya</div>
+                <div class="biodata-separator">:</div>
+                <div class="biodata-text">
+                  Hai saya Zefanya, bisa dipanggil jep. Disini saya ga akan bercerita terlalu banyak tentang diri saya, saya anak ke 3 dari 3 bersaudara, dan sekarang saya lagi menempuh pendidikan pada kampus Telkom University, jurusan Teknik Informatika. Sebenarnya saya ga terlalu suka pada jurusan yang saya ambil, karena saya ini orangnya susah untuk belajar apalagi di jurusan ini sering jumpa dengan bahasa program yang dimana kita harus pandai dalam pelajaran matematika dan bahasa inggris karena ga akan jauh dari situ atau bisa dibilang digunakan pada pelajaran mengenal program ini, tapi ya sudah masuk harus diselesaikan mau gamau.
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <div class="button-area">
+          <a href="https://wa.me/6281273470810" class="btn btn-success btn-custom" target="_blank">WhatsApp</a>
+          <a href="https://www.instagram.com/trgn_fan?igsh=em5zOG5ia3M4N2Vx" class="btn btn-danger btn-custom" target="_blank">Instagram</a
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3 Beruang Animasi -->
+  <div class="bear-area">
+    <div class="bear bear1">🐻</div>
+    <div class="bear bear2">🐻</div>
+    <div class="bear bear3">🐻</div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

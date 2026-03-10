@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulir Pendaftaran Praktikan</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background-image: url('bg1.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial, sans-serif;
+    }
+
+    .overlay {
+      width: 100%;
+      min-height: 100vh;
+      background: rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .form-container {
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      max-width: 750px;
+      width: 100%;
+      color: white;
+    }
+
+    .form-title {
+      text-align: center;
+      font-weight: bold;
+      margin-bottom: 25px;
+      color: white;
+    }
+
+    label {
+      font-weight: 600;
+      color: white;
+    }
+
+    .form-control,
+    textarea {
+      background: rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      color: white;
+    }
+
+    /* Khusus dropdown dibuat terang */
+    .form-select {
+      background-color: rgba(255, 255, 255, 0.95);
+      color: black;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+    }
+
+    .form-select option {
+      background-color: white;
+      color: black;
+    }
+
+    .form-control::placeholder,
+    textarea::placeholder {
+      color: #f1f1f1;
+    }
+
+    .form-control:focus,
+    textarea:focus {
+      background: rgba(255, 255, 255, 0.3);
+      color: white;
+      border-color: #ffffff;
+      box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.25);
+    }
+
+    .form-select:focus {
+      background-color: white;
+      color: black;
+      border-color: white;
+      box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.25);
+    }
+
+    .form-check-label {
+      color: white;
+    }
+
+    textarea {
+      resize: none;
+    }
+
+    .btn-custom {
+      min-width: 100px;
+    }
+
+    .password-info {
+      font-size: 13px;
+      color: #f8f9fa;
+      margin-top: 5px;
+    }
+
+    .alert-success-custom {
+      display: none;
+      background-color: rgba(25, 135, 84, 0.95);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      text-align: center;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="overlay">
+    <div class="container">
+      <div class="form-container mx-auto">
+        <h2 class="form-title">Formulir Pendaftaran Praktikan</h2>
+
+        <!-- Pesan sukses -->
+        <div id="successMessage" class="alert-success-custom">
+          Data berhasil disubmit!
+        </div>
+
+        <form id="praktikanForm">
+          <!-- Nama -->
+          <div class="mb-3 row">
+            <label for="nama" class="col-sm-4 col-form-label">Nama</label>
+            <div class="col-sm-8">
+              <input type="text" class="form-control" id="nama" value="Zefanya Brana Tertius Tarigan" required>
+            </div>
+          </div>
+
+          <!-- NIM -->
+          <div class="mb-3 row">
+            <label for="nim" class="col-sm-4 col-form-label">NIM</label>
+            <div class="col-sm-8">
+              <input type="text" class="form-control" id="nim" value="2311102028" required>
+            </div>
+          </div>
+
+          <!-- Username -->
+          <div class="mb-3 row">
+            <label for="username" class="col-sm-4 col-form-label">Username</label>
+            <div class="col-sm-8">
+              <input type="text" class="form-control" id="username" placeholder="Masukkan username" required>
+            </div>
+          </div>
+
+          <!-- Password -->
+          <div class="mb-3 row">
+            <label for="password" class="col-sm-4 col-form-label">Password</label>
+            <div class="col-sm-8">
+              <input 
+                type="password" 
+                class="form-control" 
+                id="password" 
+                placeholder="Masukkan password"
+                required
+                pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$"
+                title="Password harus minimal 8 karakter, mengandung huruf besar, huruf kecil, dan angka">
+              <div class="password-info">
+                Password harus minimal 8 karakter, mengandung huruf besar, huruf kecil, dan angka.
+              </div>
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="mb-3 row">
+            <label for="email" class="col-sm-4 col-form-label">Email</label>
+            <div class="col-sm-8">
+              <input type="email" class="form-control" id="email" placeholder="Input Email" required>
+            </div>
+          </div>
+
+          <!-- Jenis Kelamin -->
+          <div class="mb-3 row">
+            <label class="col-sm-4 col-form-label">Jenis Kelamin</label>
+            <div class="col-sm-8 d-flex gap-3 align-items-center">
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="jk" id="pria" required>
+                <label class="form-check-label" for="pria">Pria</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="jk" id="wanita" required>
+                <label class="form-check-label" for="wanita">Wanita</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hobi -->
+          <div class="mb-3 row">
+            <label class="col-sm-4 col-form-label">Hobi</label>
+            <div class="col-sm-8">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="renang">
+                <label class="form-check-label" for="renang">Renang</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="bersepeda">
+                <label class="form-check-label" for="bersepeda">Bersepeda</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="memancing">
+                <label class="form-check-label" for="memancing">Memancing</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Jenjang Pendidikan -->
+          <div class="mb-3 row">
+            <label for="pendidikan" class="col-sm-4 col-form-label">Jenjang Pendidikan</label>
+            <div class="col-sm-8">
+              <select class="form-select" id="pendidikan" required>
+                <option value="">------ Pilih ------</option>
+                <option value="D3">Tamat D3</option>
+                <option value="S1">Tamat S1</option>
+                <option value="S2">Tamat S2</option>
+                <option value="S3">Tamat S3</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Kritik dan Saran -->
+          <div class="mb-3 row">
+            <label for="kritik" class="col-sm-4 col-form-label">Kritik & Saran</label>
+            <div class="col-sm-8">
+              <textarea class="form-control" id="kritik" rows="4" placeholder="Tulis kritik dan saran" required></textarea>
+            </div>
+          </div>
+
+          <!-- Tombol -->
+          <div class="text-end">
+            <button type="reset" class="btn btn-danger btn-custom">Cancel</button>
+            <button type="submit" class="btn btn-success btn-custom">Submit</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    const form = document.getElementById('praktikanForm');
+    const successMessage = document.getElementById('successMessage');
+    const password = document.getElementById('password');
+
+    password.addEventListener('input', function () {
+      const regex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
+
+      if (!regex.test(password.value)) {
+        password.setCustomValidity('Password harus minimal 8 karakter dan mengandung huruf besar, huruf kecil, serta angka.');
+      } else {
+        password.setCustomValidity('');
+      }
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      if (form.checkValidity()) {
+        successMessage.style.display = 'block';
+        form.reset();
+
+        setTimeout(() => {
+          successMessage.style.display = 'none';
+        }, 3000);
+      } else {
+        form.reportValidity();
+      }
+    });
+  </script>
+
+</body>
+</html>
